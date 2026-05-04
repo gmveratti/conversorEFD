@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+
+# Project Specific
+files/
+*.xlsx
+layout_metadata.json
+analyze_excel.py
+analyze_excel_detail.py
+compare_results.py
+extract_layout.py
