@@ -112,7 +112,20 @@ def create_block_0():
     s.add_seq("0500", 1, ["REG.1", "DT_ALT", "COD_NAT_CC", "IND_CTA", "NÍVEL", "COD_CTA", "NOME_CTA", "COD_CTA_REF", "CNPJ_EST"])
     REGISTRY.register(s)
 
+    # 0900
+    s = SheetConfig("0900", "0900")
+    s.add_seq("0001", 1, ["REG", "IND_MOV"])
+    s.add_seq("0900", 1, ["REG.1", "REC_TOTAL_BLOCO_A", "REC_NRB_BLOCO_A", "REC_TOTAL_BLOCO_C", "REC_NRB_BLOCO_C", "REC_TOTAL_BLOCO_D", "REC_NRB_BLOCO_D", "REC_TOTAL_BLOCO_F", "REC_NRB_BLOCO_F", "REC_TOTAL_BLOCO_I", "REC_NRB_BLOCO_I", "REC_TOTAL_BLOCO_1", "REC_NRB_BLOCO_1", "REC_TOTAL_PERIODO", "REC_TOTAL_NRB_PERÍODO"])
+    REGISTRY.register(s)
+
 def create_block_A():
+    # A100
+    s = SheetConfig("A100", "A100")
+    s.add_seq("A001", 1, ["REG", "IND_MOV"])
+    s.add_seq("A010", 1, ["REG.1", "CNPJ"])
+    s.add_seq("A100", 1, ["REG.2", "IND_OPER", "IND_EMIT", "COD_PART", "COD_SIT", "SER", "SUB", "NUM_DOC", "CHV_NFSE", "DT_DOC", "DT_EXE_SERV", "VL_DOC", "IND_PGTO", "VL_DESC", "VL_BC_PIS", "VL_PIS", "VL_BC_COFINS", "VL_COFINS", "VL_PIS_RET", "VL_COFINS_RET", "VL_ISS"])
+    REGISTRY.register(s)
+
     # A170
     s = SheetConfig("A170", "A170")
     s.add_seq("A001", 1, ["REG", "IND_MOV"])
@@ -127,6 +140,14 @@ def create_block_C():
     s.add_seq("C001", 1, ["REG", "IND_MOV"])
     s.add_seq("C010", 1, ["REG.1", "CNPJ", "IND_ESCRIT"])
     s.add_seq("C100", 1, ["REG.2", "IND_OPER", "IND_EMIT", "COD_PART", "COD_MOD", "COD_SIT", "SER", "NUM_DOC", "CHV_NFE", "DT_DOC", "DT_E_S", "VL_DOC", "IND_PGTO", "VL_DESC", "VL_ABAT_NT", "VL_MERC", "IND_FRT", "VL_FRT", "VL_SEG", "VL_OUT_DA", "VL_BC_ICMS", "VL_ICMS", "VL_BC_ICMS_ST", "VL_ICMS_ST", "VL_IPI", "VL_PIS", "VL_COFINS", "VL_PIS_ST", "VL_COFINS_ST"])
+    REGISTRY.register(s)
+
+    # C110
+    s = SheetConfig("C110", "C110")
+    s.add_seq("C001", 1, ["REG", "IND_MOV"])
+    s.add_seq("C010", 1, ["REG.1", "CNPJ", "IND_ESCRIT"])
+    s.add_seq("C100", 1, ["REG.2", "IND_OPER", "IND_EMIT", "COD_PART", "COD_MOD", "COD_SIT", "SER", "NUM_DOC", "CHV_NFE", "DT_DOC", "DT_E_S", "VL_DOC", "IND_PGTO", "VL_DESC", "VL_ABAT_NT", "VL_MERC", "IND_FRT", "VL_FRT", "VL_SEG", "VL_OUT_DA", "VL_BC_ICMS", "VL_ICMS", "VL_BC_ICMS_ST", "VL_ICMS_ST", "VL_IPI", "VL_PIS", "VL_COFINS", "VL_PIS_ST", "VL_COFINS_ST"])
+    s.add_seq("C110", 1, ["REG.3", "COD_INF", "TXT_COMPL"])
     REGISTRY.register(s)
 
     # C170
@@ -193,6 +214,13 @@ def create_block_F():
     s.add_seq("F100", 1, ["REG.2", "IND_OPER", "COD_PART", "COD_ITEM", "DT_OPER", "VL_OPER", "CST_PIS", "VL_BC_PIS", "ALIQ_PIS", "VL_PIS", "CST_COFINS", "VL_BC_COFINS", "ALIQ_COFINS", "VL_COFINS", "NAT_BC_CRED", "IND_ORIG_CRED", "COD_CTA", "COD_CCUS", "DESC_DOC_OPER"])
     REGISTRY.register(s)
 
+    # F600
+    s = SheetConfig("F600", "F600")
+    s.add_seq("F001", 1, ["REG", "IND_MOV"])
+    s.add_seq("F010", 1, ["REG.1", "CNPJ"])
+    s.add_seq("F600", 1, ["REG.2", "IND_NAT_RET", "DT_RET", "VL_BC_RET", "VL_RET", "COD_REC", "IND_NAT_REC", "CNPJ.1", "VL_RET_PIS", "VL_RET_COFINS", "IND_DEC"])
+    REGISTRY.register(s)
+
 def create_blocks_I_M_P_1():
     # I001
     s = SheetConfig("I001", "I001")
@@ -204,6 +232,13 @@ def create_blocks_I_M_P_1():
     s.add_seq("M001", 1, ["REG", "IND_MOV"])
     s.add_seq("M100", 1, ["REG.1", "COD_CRED", "IND_CRED_ORI", "VL_BC_PIS", "ALIQ_PIS", "QUANT_BC_PIS", "ALIQ_PIS_QUANT", "VL_CRED", "VL_AJUS_ACRES", "VL_AJUS_REDUC", "VL_CRED_DIF", "VL_CRED_DISP", "IND_DESC_CRED", "VL_CRED_DESC", "SLD_CRED"])
     s.add_seq("M105", 1, ["REG.2", "NAT_BC_CRED", "CST_PIS", "VL_BC_PIS_TOT", "VL_BC_PIS_CUM", "VL_BC_PIS_NC", "VL_BC_PIS.1", "QUANT_BC_PIS_TOT", "QUANT_BC_PIS.1", "DESC_CRED"])
+    REGISTRY.register(s)
+
+    # M205
+    s = SheetConfig("M205", "M205")
+    s.add_seq("M001", 1, ["REG", "IND_MOV"])
+    s.add_seq("M200", 1, ["REG.1", "VL_TOT_CONT_NC_PER", "VL_TOT_CRED_DESC", "VL_TOT_CRED_DESC_ANT", "VL_TOT_CONT_NC_DEV", "VL_RET_NC", "VL_OUT_DED_NC", "VL_CONT_NC_REC", "VL_TOT_CONT_CUM_PER", "VL_RET_CUM", "VL_OUT_DED_CUM", "VL_CONT_CUM_REC", "VL_TOT_CONT_REC"])
+    s.add_seq("M205", 1, ["REG.2", "NUM_CAMPO", "COD_REC", "VL_DEBITO"])
     REGISTRY.register(s)
 
     # M210
@@ -227,6 +262,13 @@ def create_blocks_I_M_P_1():
     s.add_seq("M505", 1, ["REG.2", "NAT_BC_CRED", "CST_COFINS", "VL_BC_COFINS_TOT", "VL_BC_COFINS_CUM", "VL_BC_COFINS_NC", "VL_BC_COFINS.1", "QUANT_BC_COFINS_TOT", "QUANT_BC_COFINS.1", "DESC_CRED"])
     REGISTRY.register(s)
 
+    # M605
+    s = SheetConfig("M605", "M605")
+    s.add_seq("M001", 1, ["REG", "IND_MOV"])
+    s.add_seq("M600", 1, ["REG.1", "VL_TOT_CONT_NC_PER", "VL_TOT_CRED_DESC", "VL_TOT_CRED_DESC_ANT", "VL_TOT_CONT_NC_DEV", "VL_RET_NC", "VL_OUT_DED_NC", "VL_CONT_NC_REC", "VL_TOT_CONT_CUM_PER", "VL_RET_CUM", "VL_OUT_DED_CUM", "VL_CONT_CUM_REC", "VL_TOT_CONT_REC"])
+    s.add_seq("M605", 1, ["REG.2", "NUM_CAMPO", "COD_REC", "VL_DEBITO"])
+    REGISTRY.register(s)
+
     # M610
     s = SheetConfig("M610", "M610")
     s.add_seq("M001", 1, ["REG", "IND_MOV"])
@@ -246,6 +288,11 @@ def create_blocks_I_M_P_1():
     s.add_seq("P001", 1, ["REG", "IND_MOV"])
     REGISTRY.register(s)
 
+    # 1001
+    s = SheetConfig("1001", "1001")
+    s.add_seq("1001", 1, ["REG", "IND_MOV"])
+    REGISTRY.register(s)
+
     # 1100
     s = SheetConfig("1100", "1100")
     s.add_seq("1001", 1, ["REG", "IND_MOV"])
@@ -256,6 +303,18 @@ def create_blocks_I_M_P_1():
     s = SheetConfig("1500", "1500")
     s.add_seq("1001", 1, ["REG", "IND_MOV"])
     s.add_seq("1500", 1, ["REG.1", "PER_APU_CRED", "ORIG_CRED", "CNPJ_SUC", "COD_CRED", "VL_CRED_APU", "VL_CRED_EXT_APU", "VL_TOT_CRED_APU", "VL_CRED_DESC_PA_ANT", "VL_CRED_PER_PA_ANT", "VL_CRED_DCOMP_PA_ANT", "SD_CRED_DISP_EFD", "VL_CRED_DESC_EFD", "VL_CRED_PER_EFD", "VL_CRED_DCOMP_EFD", "VL_CRED_TRANS", "VL_CRED_OUT", "SLD_CRED_FIM"])
+    REGISTRY.register(s)
+
+    # 1300
+    s = SheetConfig("1300", "1300")
+    s.add_seq("1001", 1, ["REG", "IND_MOV"])
+    s.add_seq("1300", 1, ["REG.1", "IND_NAT_RET", "PR_REC_RET", "VL_RET_APU", "VL_RET_DED", "VL_RET_PER", "VL_RET_DCOMP", "SLD_RET"])
+    REGISTRY.register(s)
+
+    # 1700
+    s = SheetConfig("1700", "1700")
+    s.add_seq("1001", 1, ["REG", "IND_MOV"])
+    s.add_seq("1700", 1, ["REG.1", "IND_NAT_RET", "PR_REC_RET", "VL_RET_APU", "VL_RET_DED", "VL_RET_PER", "VL_RET_DCOMP", "SLD_RET"])
     REGISTRY.register(s)
 
 # Inicializa todos os blocos

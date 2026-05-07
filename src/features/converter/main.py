@@ -45,16 +45,35 @@ def main() -> None:
     logger = logging.getLogger(__name__)
 
     if not os.path.exists(args.input_file):
-        logger.error("File not found: %s", args.input_file)
+        logger.error("Path not found: %s", args.input_file)
         sys.exit(1)
 
-    parser = SpedParser(args.input_file)
     exporter = ExcelExporter(args.output)
-    service = ConverterService(parser, exporter)
+    service = ConverterService(exporter)
 
-    service.process()
+    if os.path.isdir(args.input_file):
+        logger.info("Directory detected. Batch processing mode activated.")
+        files = [
+            os.path.join(args.input_file, f) 
+            for f in os.listdir(args.input_file) 
+            if f.lower().endswith('.txt')
+        ]
+        files.sort()  # Processar em ordem alfabética/cronológica
+        
+        if not files:
+            logger.warning("No .txt files found in directory: %s", args.input_file)
+            sys.exit(0)
+            
+        for file_path in files:
+            parser = SpedParser(file_path)
+            service.process_file(parser)
+    else:
+        logger.info("Single file mode activated.")
+        parser = SpedParser(args.input_file)
+        service.process_file(parser)
+
+    service.export()
     logger.info("Done. Output saved to: %s", args.output)
-
 
 if __name__ == "__main__":
     main()
