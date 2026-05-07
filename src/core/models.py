@@ -1,5 +1,9 @@
+import logging
 from dataclasses import dataclass
 from typing import List, Optional
+
+logger = logging.getLogger(__name__)
+
 
 @dataclass
 class SpedRecord:
@@ -7,15 +11,22 @@ class SpedRecord:
     fields: List[str]
     line_number: int
     parent: Optional['SpedRecord'] = None
+    has_exported_children: bool = False
 
     def get_field(self, index: int) -> str:
-        # SPED fields are 1-indexed in many documentations (index 1 is REG)
-        # But in list they are 0-indexed. fields[0] is usually empty because of the first pipe.
-        # Based on my previous read: |0000|006|... -> fields[1] is '0000'
+        """
+        Returns the field value at the given index.
+        SPED lines split by '|' yield: ['', 'REG', 'FIELD1', ..., '']
+        So index 1 = REG, index 2 = first field, etc.
+        """
         try:
             return self.fields[index]
         except IndexError:
+            logger.warning(
+                "Field index %d out of range for %s (has %d fields)",
+                index, self, len(self.fields)
+            )
             return ""
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"Record({self.reg}, Line: {self.line_number})"

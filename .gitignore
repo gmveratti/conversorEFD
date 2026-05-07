@@ -5,12 +5,9 @@ __pycache__/
 .venv/
 env/
 venv/
+*.egg-info/
 
 # Project Specific
 files/
 *.xlsx
 layout_metadata.json
-analyze_excel.py
-analyze_excel_detail.py
-compare_results.py
-extract_layout.py
